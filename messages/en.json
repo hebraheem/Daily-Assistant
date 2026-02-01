@@ -2,5 +2,18 @@
   "home": {
     "welcome": "Welcome to our website!",
     "description": "This is the English version of our application."
+  },
+  "navbar": {
+    "home": "Home",
+    "about": "About Us",
+    "contact": "Contact",
+    "login": "Login",
+    "signup": "Sign Up"
+  },
+  "theme": {
+    "light": "Light Mode",
+    "dark": "Dark Mode",
+    "system": "System Default",
+    "toggle": "Toggle Theme"
   }
 }

@@ -2,5 +2,18 @@
   "home": {
     "welcome": "Willkommen auf unserer Webseite!",
     "description": "Dies ist die deutsche Version unserer Anwendung."
+  },
+  "navbar": {
+    "home": "Startseite",
+    "about": "Über uns",
+    "contact": "Kontakt",
+    "login": "Anmelden",
+    "signup": "Registrieren"
+  },
+  "theme": {
+    "light": "Heller Modus",
+    "dark": "Dunkler Modus",
+    "system": "Systemstandard",
+    "toggle": "Thema wechseln"
   }
 }

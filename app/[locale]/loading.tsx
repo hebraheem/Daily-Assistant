@@ -3,7 +3,7 @@ import React from "react";
 const Loading = () => {
   return (
     <div
-      className="flex justify-center items-center h-[calc(100vh_-_var(--header-h))]
+      className="flex justify-center items-center h-[calc(100vh-var(--header-h))]
         text-2xl font-semibold space-x-2"
     >
       <span className="animate-bounce" style={{ animationDelay: "0ms" }}>

@@ -9,7 +9,7 @@ import { hasLocale } from "use-intl";
 import { notFound } from "next/navigation";
 import { setRequestLocale } from "next-intl/server";
 import Header from "@/components/common/Header";
-import { ROOT_LAYOUT_HEADER_HEIGHT } from "@/lib/utils";
+import { PAGE_PADDING_X, ROOT_LAYOUT_HEADER_HEIGHT } from "@/lib/utils";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -102,7 +102,12 @@ export default async function RootLayout({
   return (
     <html lang={locale} suppressHydrationWarning>
       <body
-        style={{ "--header-h": `${ROOT_LAYOUT_HEADER_HEIGHT}px` } as never}
+        style={
+          {
+            "--header-h": `${ROOT_LAYOUT_HEADER_HEIGHT}px`,
+            "--page-px": `${PAGE_PADDING_X}px`,
+          } as never
+        }
         className={`${montserrat.variable} ${geistSans.variable} ${geistMono.variable} antialiased min-h-screen bg-zinc-50 font-sans dark:bg-black`}
       >
         <NextIntlClientProvider>
@@ -114,7 +119,9 @@ export default async function RootLayout({
           >
             <Header />
             <Header />
-            <main className="pt-(--header-h) w-full">{children}</main>
+            <main className="pt-(--header-h) px-(--page-px) w-full">
+              {children}
+            </main>
           </ThemeProvider>
         </NextIntlClientProvider>
       </body>
