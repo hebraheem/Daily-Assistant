@@ -61,7 +61,7 @@ export default async function RootLayout({
           >
             <Header />
             <Header />
-            <main className="pt-[var(--header-h)] w-full">{children}</main>
+            <main className="pt-(--header-h) w-full">{children}</main>
           </ThemeProvider>
         </NextIntlClientProvider>
       </body>
