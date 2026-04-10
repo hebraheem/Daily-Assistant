@@ -3,6 +3,8 @@
 import React from "react";
 import { useLocale } from "next-intl";
 import { usePathname, useRouter as userLocaleRouter } from "next/navigation";
+import Image from "next/image";
+import globe from "../public/globe.svg";
 
 const supportedLanguages = ["en", "de"] as const;
 
@@ -18,7 +20,8 @@ const LanguageSwitcher = () => {
   };
 
   return (
-    <span className="ml-3">
+    <span className="ml-3 flex items-center gap-2">
+      <Image src={globe} alt="globe" width={20} height={20} preload={true} />{" "}
       {supportedLanguages.map((lang) => {
         return (
           <span

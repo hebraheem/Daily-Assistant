@@ -1,0 +1,238 @@
+{
+  "nav": {
+    "dashboard": "Dashboard",
+    "timeLog": "Time Log",
+    "summary": "Summary",
+    "artifacts": "Artifacts",
+    "settings": "Settings",
+    "logout": "Logout"
+  },
+  "dashboard": {
+    "title": "Dashboard",
+    "activeTimer": "Active Timer",
+    "start": "Start",
+    "pause": "Pause",
+    "stop": "Stop",
+    "currentTask": "Current Task",
+    "noActiveTimer": "No active timer",
+    "todayHours": "Today's Hours",
+    "weeklyOverview": "Weekly Overview",
+    "quickActions": "Quick Actions",
+    "addManualEntry": "Add Manual Entry",
+    "generateSummary": "Generate Summary",
+    "recentActivity": "Recent Activity"
+  },
+  "timeLog": {
+    "title": "Time Log",
+    "addEntry": "Add Entry",
+    "filters": "Filters",
+    "date": "Date",
+    "project": "Project",
+    "duration": "Duration",
+    "description": "Description",
+    "tags": "Tags",
+    "actions": "Actions",
+    "edit": "Edit",
+    "delete": "Delete",
+    "noEntries": "No time entries found",
+    "totalHours": "Total Hours"
+  },
+  "summary": {
+    "title": "AI Summary",
+    "selectRange": "Select Date Range",
+    "generate": "Generate Summary",
+    "export": "Export",
+    "loading": "Generating summary...",
+    "noSummary": "No summary generated yet",
+    "from": "From",
+    "to": "To",
+    "overview": "Overview",
+    "activities": "Activities",
+    "techStack": "Tech Stack Used",
+    "timeAllocation": "Time Allocation"
+  },
+  "artifacts": {
+    "title": "Career Artifacts",
+    "subtitle": "Transform your work into career assets",
+    "cvGenerator": {
+      "title": "CV Generator",
+      "description": "Generate professional CV from your work history",
+      "cta": "Generate CV"
+    },
+    "certificates": {
+      "title": "Work Certificates",
+      "description": "Create proof of work certificates",
+      "cta": "Create Certificate"
+    },
+    "portfolio": {
+      "title": "Portfolio",
+      "description": "Build project portfolio from tracked work",
+      "cta": "Build Portfolio"
+    },
+    "reports": {
+      "title": "Work Reports",
+      "description": "Generate detailed work reports",
+      "cta": "Create Report"
+    }
+  },
+  "home": {
+    "hero": {
+      "title": "Turn Your Daily Work Into Career Assets",
+      "subtitle": "AI-powered time tracking for developers — summaries, CVs, and proof of work.",
+      "cta": "Start Tracking Free",
+      "viewDemo": "View Demo"
+    },
+    "features": {
+      "title": "Built for Developers",
+      "subtitle": "Everything you need to track, summarize, and showcase your work",
+      "timeTracking": {
+        "title": "Smart Time Tracking",
+        "description": "Manual or automatic tracking. You control your data.",
+        "feature1": "Start/stop timer",
+        "feature2": "Manual time entry",
+        "feature3": "Project organization",
+        "feature4": "Tag & categorize"
+      },
+      "aiSummaries": {
+        "title": "AI Summaries",
+        "description": "Daily, weekly, or custom range summaries of your work.",
+        "feature1": "Natural language summaries",
+        "feature2": "Identify patterns",
+        "feature3": "Track progress",
+        "feature4": "Export reports"
+      },
+      "cvGenerator": {
+        "title": "CV & Resume Generator",
+        "description": "Transform tracked work into professional career documents.",
+        "feature1": "Auto-generate experience",
+        "feature2": "Skills extraction",
+        "feature3": "Multiple formats",
+        "feature4": "Always up-to-date"
+      },
+      "certificates": {
+        "title": "Work Certificates",
+        "description": "Generate proof of work for freelancers and contractors.",
+        "feature1": "Official certificates",
+        "feature2": "GDPR compliant",
+        "feature3": "PDF export",
+        "feature4": "Visa-ready"
+      },
+      "privacy": {
+        "title": "Privacy First",
+        "description": "You own your data. No employer surveillance.",
+        "feature1": "Your data only",
+        "feature2": "GDPR compliant",
+        "feature3": "Data export anytime",
+        "feature4": "No tracking software"
+      },
+      "developer": {
+        "title": "Developer Friendly",
+        "description": "Built by developers, for developers.",
+        "feature1": "GitHub integration",
+        "feature2": "API access",
+        "feature3": "CLI tools",
+        "feature4": "Open source friendly"
+      }
+    },
+    "howItWorks": {
+      "title": "How It Works",
+      "subtitle": "Three simple steps to career documentation",
+      "step1": {
+        "title": "Track Your Work",
+        "description": "Use timers or manual entries to log your development work"
+      },
+      "step2": {
+        "title": "AI Analyzes",
+        "description": "Our AI understands your work patterns and achievements"
+      },
+      "step3": {
+        "title": "Generate Assets",
+        "description": "Create CVs, certificates, and portfolios instantly"
+      }
+    },
+    "pricing": {
+      "title": "Simple Pricing",
+      "subtitle": "Start free, upgrade when you need more",
+      "free": {
+        "name": "Free",
+        "price": "€0",
+        "period": "forever",
+        "cta": "Start Free",
+        "features": {
+          "f1": "Basic time tracking",
+          "f2": "Manual entries",
+          "f3": "3 projects",
+          "f4": "Daily summaries",
+          "f5": "Community support"
+        }
+      },
+      "pro": {
+        "name": "Pro",
+        "price": "€9",
+        "period": "per month",
+        "cta": "Start Free Trial",
+        "popular": "Most Popular",
+        "features": {
+          "f1": "Unlimited projects",
+          "f2": "AI summaries (all ranges)",
+          "f3": "CV generator",
+          "f4": "Work certificates",
+          "f5": "Portfolio builder",
+          "f6": "Priority support",
+          "f7": "API access"
+        }
+      },
+      "enterprise": {
+        "name": "Team",
+        "price": "€29",
+        "period": "per month",
+        "cta": "Contact Sales",
+        "features": {
+          "f1": "Everything in Pro",
+          "f2": "Team analytics",
+          "f3": "Custom integrations",
+          "f4": "Dedicated support",
+          "f5": "SLA guarantee",
+          "f6": "White-label options"
+        }
+      }
+    },
+    "cta": {
+      "title": "Ready to Own Your Work Data?",
+      "subtitle": "Join developers who are building their career portfolios automatically.",
+      "getStarted": "Start Free Today"
+    },
+    "footer": {
+      "description": "AI-powered time tracking and career documentation for software developers.",
+      "product": "Product",
+      "features": "Features",
+      "pricing": "Pricing",
+      "documentation": "Documentation",
+      "apiDocs": "API Docs",
+      "resources": "Resources",
+      "blog": "Blog",
+      "guides": "Guides",
+      "community": "Community",
+      "support": "Support",
+      "company": "Company",
+      "about": "About",
+      "privacy": "Privacy",
+      "terms": "Terms",
+      "imprint": "Imprint",
+      "contact": "Contact",
+      "rights": "All rights reserved."
+    }
+  },
+  "navbar": {
+    "home": "Home",
+    "features": "Features",
+    "pricing": "Pricing",
+    "login": "Login",
+    "signup": "Sign Up"
+  },
+  "theme": {
+    "light": "Light",
+    "dark": "Dark",
+    "system": "System"
+  }
+}

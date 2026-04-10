@@ -118,10 +118,7 @@ export default async function RootLayout({
             disableTransitionOnChange
           >
             <Header />
-            <Header />
-            <main className="pt-(--header-h) px-(--page-px) w-full">
-              {children}
-            </main>
+            <main className="pt-(--header-h) w-full">{children}</main>
           </ThemeProvider>
         </NextIntlClientProvider>
       </body>
