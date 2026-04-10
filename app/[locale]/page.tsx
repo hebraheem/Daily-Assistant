@@ -8,6 +8,7 @@ import {
   FolderKanban,
 } from "lucide-react";
 import { Link } from "@/i18n/navigation";
+import ClockFolio from "@/components/ClockFolio";
 
 export default async function Home() {
   const t = await getTranslations("home");
@@ -128,9 +129,6 @@ export default async function Home() {
                     {t("hero.cta")}
                   </button>
                 </Link>
-                <button className="px-6 md:px-8 py-3 md:py-4 bg-white dark:bg-zinc-800 border-2 border-zinc-200 dark:border-zinc-700 rounded-lg font-semibold hover:scale-105 transition-all duration-300 text-sm md:text-base">
-                  {t("hero.viewDemo")}
-                </button>
               </div>
             </div>
 
@@ -143,9 +141,7 @@ export default async function Home() {
                   <div className="bg-linear-to-r from-indigo-600 to-purple-600 dark:from-indigo-500 dark:to-purple-500 p-4 md:p-6">
                     <div className="flex items-center justify-between text-white">
                       <div className="flex items-center gap-3">
-                        <div className="w-10 h-10 bg-white/20 rounded-lg flex items-center justify-center">
-                          <Clock className="w-6 h-6" />
-                        </div>
+                        <ClockFolio classname="w-10 h-10 bg-white/20 rounded-lg flex items-center justify-center" />
                         <div>
                           <h3 className="font-bold text-sm md:text-base">
                             ClockFolio Timer
@@ -365,8 +361,8 @@ export default async function Home() {
         </div>
       </section>
 
-      {/* Pricing Section */}
-      <section className="py-12 md:py-16 lg:py-20 bg-white dark:bg-black">
+      {/* Pricing Section hidden*/}
+      <section className="py-12 md:py-16 lg:py-20 bg-white dark:bg-black hidden">
         <div className="container mx-auto px-4">
           <div className="text-center mb-12 md:mb-16 animate-fade-in-up">
             <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold mb-3 md:mb-4">
@@ -569,7 +565,7 @@ export default async function Home() {
           <div className="grid grid-cols-2 md:grid-cols-4 gap-6 md:gap-8 mb-6 md:mb-8">
             <div className="col-span-2 md:col-span-1">
               <div className="flex items-center gap-2 mb-3 md:mb-4">
-                <div className="w-7 h-7 md:w-8 md:h-8 bg-indigo-600 rounded-lg"></div>
+                <ClockFolio />
                 <span className="text-lg md:text-xl font-bold">ClockFolio</span>
               </div>
               <p className="text-zinc-400 text-xs md:text-sm">
@@ -587,7 +583,10 @@ export default async function Home() {
                   </a>
                 </li>
                 <li>
-                  <a href="#" className="hover:text-white transition-colors">
+                  <a
+                    href="#"
+                    className="hover:text-white transition-colors hidden"
+                  >
                     {t("footer.pricing")}
                   </a>
                 </li>

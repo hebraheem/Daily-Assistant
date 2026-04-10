@@ -9,6 +9,7 @@ import { usePathname } from "next/navigation";
 import MobileSidebar from "@/components/layout/MobileSidebar";
 import { Link } from "@/i18n/navigation";
 import { Clock } from "lucide-react";
+import ClockFolio from "@/components/ClockFolio";
 
 const Header = () => {
   const t = useTranslations("navbar");
@@ -31,9 +32,7 @@ const Header = () => {
     >
       <div className="flex items-center gap-4">
         {isAppPage && <MobileSidebar />}
-        <div className="w-10 h-10 bg-linear-to-r from-indigo-600 to-purple-600 rounded-lg flex items-center justify-center">
-          <Clock className="w-6 h-6 text-white" />
-        </div>
+        <ClockFolio />
         <Link href="/" className="text-2xl md:text-3xl font-bold">
           Clock
           <span className="text-indigo-600 dark:text-indigo-500">folio</span>
