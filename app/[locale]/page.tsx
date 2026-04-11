@@ -124,9 +124,14 @@ export default async function Home() {
                 {t("hero.subtitle")}
               </p>
               <div className="flex flex-col sm:flex-row gap-3 md:gap-4">
-                <Link href="/dashboard">
+                <Link href="/auth/signup">
                   <button className="group px-6 md:px-8 py-3 md:py-4 bg-indigo-600 hover:bg-indigo-700 dark:bg-indigo-500 dark:hover:bg-indigo-600 text-white rounded-lg font-semibold hover:scale-105 transition-all duration-300 shadow-lg text-sm md:text-base w-full sm:w-auto">
                     {t("hero.cta")}
+                  </button>
+                </Link>
+                <Link href="/auth/login">
+                  <button className="px-6 md:px-8 py-3 md:py-4 border-2 border-zinc-200 dark:border-zinc-800 hover:border-indigo-600 dark:hover:border-indigo-500 rounded-lg font-semibold hover:bg-zinc-50 dark:hover:bg-zinc-900 transition-all duration-300 text-sm md:text-base w-full sm:w-auto">
+                    {t("navbar.login")}
                   </button>
                 </Link>
               </div>

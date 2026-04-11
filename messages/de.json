@@ -12,7 +12,8 @@
     "artifacts": "Artefakte",
     "socialMedia": "Social Media",
     "settings": "Einstellungen",
-    "logout": "Abmelden"
+    "logout": "Abmelden",
+    "login": "Anmelden"
   },
   "dashboard": {
     "title": "Dashboard",
@@ -398,6 +399,13 @@
       "imprint": "Impressum",
       "contact": "Kontakt",
       "rights": "Alle Rechte vorbehalten."
+    },
+    "navbar": {
+      "home": "Startseite",
+      "features": "Funktionen",
+      "pricing": "Preise",
+      "login": "Anmelden",
+      "signup": "Registrieren"
     }
   },
   "navbar": {

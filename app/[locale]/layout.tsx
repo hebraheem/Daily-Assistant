@@ -10,6 +10,8 @@ import { notFound } from "next/navigation";
 import { setRequestLocale } from "next-intl/server";
 import Header from "@/components/common/Header";
 import { PAGE_PADDING_X, ROOT_LAYOUT_HEADER_HEIGHT } from "@/lib/utils";
+import { ConvexClientProvider } from "@/providers/convex-provider";
+import { ConvexAuthNextjsServerProvider } from "@convex-dev/auth/nextjs/server";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -100,28 +102,32 @@ export default async function RootLayout({
   setRequestLocale(locale);
 
   return (
-    <html lang={locale} suppressHydrationWarning>
-      <body
-        style={
-          {
-            "--header-h": `${ROOT_LAYOUT_HEADER_HEIGHT}px`,
-            "--page-px": `${PAGE_PADDING_X}px`,
-          } as never
-        }
-        className={`${montserrat.variable} ${geistSans.variable} ${geistMono.variable} antialiased min-h-screen bg-zinc-50 font-sans dark:bg-black`}
-      >
-        <NextIntlClientProvider>
-          <ThemeProvider
-            attribute="class"
-            defaultTheme="system"
-            enableSystem
-            disableTransitionOnChange
-          >
-            <Header />
-            <main className="pt-(--header-h) w-full">{children}</main>
-          </ThemeProvider>
-        </NextIntlClientProvider>
-      </body>
-    </html>
+    <ConvexAuthNextjsServerProvider>
+      <html lang={locale} suppressHydrationWarning>
+        <body
+          style={
+            {
+              "--header-h": `${ROOT_LAYOUT_HEADER_HEIGHT}px`,
+              "--page-px": `${PAGE_PADDING_X}px`,
+            } as never
+          }
+          className={`${montserrat.variable} ${geistSans.variable} ${geistMono.variable} antialiased min-h-screen bg-zinc-50 font-sans dark:bg-black`}
+        >
+          <NextIntlClientProvider>
+            <ConvexClientProvider>
+              <ThemeProvider
+                attribute="class"
+                defaultTheme="system"
+                enableSystem
+                disableTransitionOnChange
+              >
+                <Header />
+                <main className="pt-(--header-h) w-full">{children}</main>
+              </ThemeProvider>
+            </ConvexClientProvider>
+          </NextIntlClientProvider>
+        </body>
+      </html>
+    </ConvexAuthNextjsServerProvider>
   );
 }
