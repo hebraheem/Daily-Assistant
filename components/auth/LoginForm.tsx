@@ -15,12 +15,14 @@ import {
 } from "@/components/ui/card";
 import { Github } from "lucide-react";
 import { useAuthActions } from "@convex-dev/auth/react";
-import { redirect, useRouter } from "next/navigation";
+import { redirect } from "next/navigation";
+import { convexServer } from "@/lib/convexServer";
+import { api } from "@/convex/_generated/api";
+import { router } from "next/client";
 
 export function LoginForm() {
   const { signIn } = useAuthActions();
   const t = useTranslations("auth.login");
-  const router = useRouter();
 
   return (
     <Card className="w-full max-w-md mx-auto">
@@ -86,7 +88,7 @@ export function LoginForm() {
             type="button"
             onClick={async () => {
               await signIn("github", {
-                redirectTo: "/dashboard",
+                redirectTo: "/create-user",
               });
             }}
           >

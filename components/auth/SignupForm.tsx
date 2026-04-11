@@ -90,7 +90,16 @@ export function SignupForm() {
               </span>
             </div>
           </div>
-          <Button variant="outline" className="w-full" type="button">
+          <Button
+            variant="outline"
+            className="w-full"
+            type="button"
+            onClick={async () => {
+              await signIn("github", {
+                redirectTo: "/create-user",
+              });
+            }}
+          >
             <Github className="mr-2 h-4 w-4" />
             GitHub
           </Button>

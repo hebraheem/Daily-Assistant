@@ -1,7 +1,13 @@
 "use client";
 
 import { useTranslations } from "next-intl";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -18,7 +24,7 @@ export default function SettingsTabs() {
         <TabsTrigger value="preferences">{t("preferences")}</TabsTrigger>
         <TabsTrigger value="notifications">{t("notifications")}</TabsTrigger>
         <TabsTrigger value="privacy">{t("privacy")}</TabsTrigger>
-        <TabsTrigger value="billing">{t("billing")}</TabsTrigger>
+        {/*<TabsTrigger value="billing">{t("billing")}</TabsTrigger>*/}
       </TabsList>
 
       <TabsContent value="profile" className="mt-6">
@@ -52,7 +58,7 @@ export default function SettingsTabs() {
             <CardDescription>Manage your account settings</CardDescription>
           </CardHeader>
           <CardContent className="space-y-4">
-            <div className="space-y-2">
+            <div className="space-y-2 hidden">
               <Label htmlFor="username">Username</Label>
               <Input id="username" placeholder="johndoe" />
             </div>
@@ -108,11 +114,13 @@ export default function SettingsTabs() {
         </Card>
       </TabsContent>
 
-      <TabsContent value="billing" className="mt-6">
+      <TabsContent value="billing" className="mt-6 hidden">
         <Card>
           <CardHeader>
             <CardTitle>{t("billing")}</CardTitle>
-            <CardDescription>Manage your subscription and billing</CardDescription>
+            <CardDescription>
+              Manage your subscription and billing
+            </CardDescription>
           </CardHeader>
           <CardContent>
             <p className="text-sm text-zinc-600 dark:text-zinc-400">

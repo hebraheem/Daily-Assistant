@@ -218,6 +218,8 @@
   },
   "socialMedia": {
     "title": "Social Media Posts",
+    "from": "From",
+    "to": "To",
     "subtitle": "Generate engaging social posts from your work",
     "selectPeriod": "Select Work Period",
     "additionalInfo": "Additional Information (Optional)",
