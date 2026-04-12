@@ -20,12 +20,8 @@ export type Profile = {
 export const createProfile = mutation({
   args: {
     jobTitle: v.string(),
-    profile: v.optional(v.any()),
   },
   handler: async (ctx, args) => {
-    if (args.profile) {
-      return;
-    }
     const userId = await getAuthUserId(ctx);
     if (!userId) {
       throw new Error("Unauthorized");
@@ -56,13 +52,13 @@ export const updateProfile = mutation({
     if (!userId) {
       throw new Error("Unauthorized");
     }
-    const profile = ctx.db.get(args.id);
+    const profile = await ctx.db.get(args.id);
     if (!profile) {
       throw new Error("Profile not found for the user");
     }
     return ctx.db.patch(args.id, {
       ...profile,
-      jobTitle: args.jobTitle,
+      jobTitle: args.jobTitle ?? profile.jobTitle,
       updatedAt: Date.now(),
     });
   },

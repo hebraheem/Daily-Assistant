@@ -27,9 +27,11 @@ const schema = defineSchema({
     workLogs: v.array(v.id("worklogs")),
     createdAt: v.number(),
     updatedAt: v.optional(v.number()),
-  }).index("by_name", ["name"]),
+  })
+    .index("by_name", ["name"])
+    .searchIndex("search_name", { searchField: "name" }),
 
-  workLogs: defineTable({
+  worklogs: defineTable({
     project: v.id("projects"),
     startDate: v.number(),
     endDate: v.optional(v.number()),
