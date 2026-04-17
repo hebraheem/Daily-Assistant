@@ -13,13 +13,15 @@ export type Project = {
   updatedAt?: number;
 };
 
-const validateData = async (ctx: GenericMutationCtx<any>) => {
+// @ts-expect-error ctx has any property
+const validateData = async (ctx) => {
   const userId = await getAuthUserId(ctx);
   if (!userId) {
     throw new Error("Unauthorized");
   }
   const profile = await ctx.db
     .query("profile")
+    // @ts-expect-error q has any property
     .withIndex("by_user", (q) => q.eq("user", userId))
     .unique();
 
@@ -55,11 +57,21 @@ export const updateProject = mutation({
   },
   handler: async (ctx, args) => {
     const { profile } = await validateData(ctx);
+
+    const project = await ctx.db.get(args.id);
+
+    if (!project) {
+      throw new Error("Project not found");
+    }
+
+    if (project.profile !== profile._id) {
+      throw new Error("Permission denied");
+    }
+
     return await ctx.db.patch(args.id, {
-      ...profile,
+      name: args.name,
+      company: args.company,
       updatedAt: Date.now(),
-      name: args.name ?? profile.name,
-      company: args.company ?? profile.company,
     });
   },
 });
@@ -67,11 +79,20 @@ export const updateProject = mutation({
 export const getProject = query({
   args: { id: v.id("projects") },
   handler: async (ctx, args) => {
-    const userId = await getAuthUserId(ctx);
+    const { profile, userId } = await validateData(ctx);
     if (!userId) {
       throw new Error("Unauthorized");
     }
-    return await ctx.db.get(args.id);
+    const project = await ctx.db.get(args.id);
+
+    if (!project) {
+      throw new Error("Project not found");
+    }
+
+    if (project.profile !== profile._id) {
+      throw new Error("Permission denied");
+    }
+    return project;
   },
 });
 
@@ -81,16 +102,44 @@ export const getProjects = query({
     paginationOpts: paginationOptsValidator,
   },
   handler: async (ctx, args) => {
+    const { profile } = await validateData(ctx);
+
     let q;
 
     if (args.search) {
       q = ctx.db
         .query("projects")
-        .withSearchIndex("search_name", (q) => q.search("name", args.search!));
+        .withSearchIndex("search_name", (q) =>
+          q.search("name", args.search!).eq("profile", profile._id),
+        );
     } else {
-      q = ctx.db.query("projects").order("desc");
+      q = ctx.db
+        .query("projects")
+        .withIndex("by_profile", (q) => q.eq("profile", profile._id))
+        .order("desc");
     }
 
     return await q.paginate(args.paginationOpts);
+  },
+});
+
+export const deleteProject = mutation({
+  args: { id: v.id("projects") },
+  handler: async (ctx, args) => {
+    const { profile, userId } = await validateData(ctx);
+
+    if (!userId) {
+      throw new Error("Unauthorized");
+    }
+    const project = await ctx.db.get(args.id);
+
+    if (!project) {
+      throw new Error("Project not found");
+    }
+
+    if (project.profile !== profile._id) {
+      throw new Error("Permission denied");
+    }
+    return await ctx.db.delete(args.id);
   },
 });

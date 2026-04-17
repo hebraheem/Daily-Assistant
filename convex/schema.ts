@@ -29,7 +29,11 @@ const schema = defineSchema({
     updatedAt: v.optional(v.number()),
   })
     .index("by_name", ["name"])
-    .searchIndex("search_name", { searchField: "name" }),
+    .index("by_profile", ["profile"])
+    .searchIndex("search_name", {
+      searchField: "name",
+      filterFields: ["profile"],
+    }),
 
   worklogs: defineTable({
     project: v.id("projects"),

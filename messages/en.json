@@ -30,6 +30,28 @@
     "addManualEntry": "Add Manual Entry",
     "generateSummary": "Generate Summary",
     "recentActivity": "Recent Activity",
+    "projects": {
+      "title": "Projects",
+      "subtitle": "Your active projects",
+      "logTime": "Log Time",
+      "noProjects": "No projects found",
+      "createProject": "Create Project",
+      "projectName": "Project Name",
+      "company": "Company",
+      "createdAt": "Created At",
+      "actions": "Actions",
+      "previous": "Previous",
+      "next": "Next",
+      "creating": "Creating...",
+      "cancel": "Cancel",
+      "create": "Create",
+      "form": {
+        "namePlaceholder": "Enter project name",
+        "companyPlaceholder": "Enter company name",
+        "nameRequired": "Project name is required",
+        "companyRequired": "Company name is required"
+      }
+    },
     "hours": "hours",
     "thisWeek": "This Week"
   },

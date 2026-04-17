@@ -13,6 +13,7 @@ import type * as http from "../http.js";
 import type * as profile from "../profile.js";
 import type * as projects from "../projects.js";
 import type * as user from "../user.js";
+import type * as workLogs from "../workLogs.js";
 
 import type {
   ApiFromModules,
@@ -26,6 +27,7 @@ declare const fullApi: ApiFromModules<{
   profile: typeof profile;
   projects: typeof projects;
   user: typeof user;
+  workLogs: typeof workLogs;
 }>;
 
 /**
