@@ -2,7 +2,7 @@ import { mutation, query } from "@/convex/_generated/server";
 import { Id } from "@/convex/_generated/dataModel";
 import { v } from "convex/values";
 import { getAuthUserId } from "@convex-dev/auth/server";
-import { GenericMutationCtx, paginationOptsValidator } from "convex/server";
+import { paginationOptsValidator } from "convex/server";
 
 export type Project = {
   profile: Id<"projects">;
@@ -11,6 +11,7 @@ export type Project = {
   workLogs: Id<"worklogs">[];
   createdAt: number;
   updatedAt?: number;
+  _id: Id<"projects">;
 };
 
 // @ts-expect-error ctx has any property
@@ -51,8 +52,8 @@ export const createProject = mutation({
 
 export const updateProject = mutation({
   args: {
-    name: v.string(),
-    company: v.string(),
+    name: v.optional(v.string()),
+    company: v.optional(v.string()),
     id: v.id("projects"),
   },
   handler: async (ctx, args) => {
@@ -69,8 +70,8 @@ export const updateProject = mutation({
     }
 
     return await ctx.db.patch(args.id, {
-      name: args.name,
-      company: args.company,
+      name: args.name || project.name,
+      company: args.company || project.company,
       updatedAt: Date.now(),
     });
   },
