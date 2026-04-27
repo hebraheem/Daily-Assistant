@@ -31,7 +31,35 @@
     "generateSummary": "Zusammenfassung generieren",
     "recentActivity": "Letzte Aktivitäten",
     "hours": "Stunden",
-    "thisWeek": "Diese Woche"
+    "thisWeek": "Diese Woche",
+    "projects": {
+      "createProject": "Projekt erstellen",
+      "updateProject": "Projekt aktualisieren",
+      "title": "Projekte",
+      "subtitle": "Ihre aktiven Projekte",
+      "logTime": "Protokollzeit",
+      "noProjects": "Keine Projekte vorhanden",
+      "projectName": "Projektname",
+      "company": "Unternehmen",
+      "createdAt": "Erstellt am",
+      "actions": "Aktionen",
+      "previous": "Vorherige",
+      "next": "Nächste",
+      "creating": "Erstelle Projekt...",
+      "cancel": "Abbrechen",
+      "create": "Erstellen",
+      "update": "Aktualisieren",
+      "updating": "Aktualisiere Projekt...",
+      "delete": "Löschen",
+      "deleteTitle": "Projekt löschen",
+      "deleteConfirm": "Möchten Sie dieses Projekt wirklich löschen? Dieser Vorgang kann nicht rückgängig gemacht werden.",
+      "form": {
+        "namePlaceholder": "Geben Sie den Projektnamen ein",
+        "companyPlaceholder": "Geben Sie den Unternehmensnamen ein",
+        "nameRequired": "Projektname ist erforderlich",
+        "companyRequired": "Unternehmen ist erforderlich"
+      }
+    }
   },
   "timeLog": {
     "title": "Zeitprotokoll",
