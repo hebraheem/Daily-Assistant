@@ -1,23 +1,26 @@
 "use client";
 
-import React, { useState } from "react";
-import { useQuery } from "convex/react";
+import React, { Activity, useState } from "react";
+import { useMutation, useQuery } from "convex/react";
 import { api } from "@/convex/_generated/api";
 import { useTranslations } from "next-intl";
-import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { LogTimeSheet } from "./LogTimeSheet";
 import { CreateProjectSheet } from "./CreateProjectSheet";
+import { Plus, Clock, ChevronLeft, ChevronRight, Edit, X } from "lucide-react";
+import { Project } from "@/convex/projects";
 import { Id } from "@/convex/_generated/dataModel";
-import { Plus, Clock, ChevronLeft, ChevronRight } from "lucide-react";
+import { AlertDialog } from "radix-ui";
 
 const ITEMS_PER_PAGE = 5;
+type SelectedProject = Partial<Project> & { id: Id<"projects"> };
 
 export const ProjectList = () => {
   const t = useTranslations("dashboard.projects");
   const [isCreateOpen, setIsCreateOpen] = useState(false);
   const [history, setHistory] = useState<string[]>([]);
 
+  const deleteProject = useMutation(api.projects.deleteProject);
   const projectsData = useQuery(api.projects.getProjects, {
     paginationOpts: {
       numItems: ITEMS_PER_PAGE,
@@ -25,10 +28,8 @@ export const ProjectList = () => {
     },
   });
 
-  const [selectedProject, setSelectedProject] = useState<{
-    id: Id<"projects">;
-    name: string;
-  } | null>(null);
+  const [selectedProject, setSelectedProject] =
+    useState<SelectedProject | null>(null);
 
   if (projectsData === undefined) {
     return (
@@ -75,21 +76,19 @@ export const ProjectList = () => {
         </Button>
       </div>
 
-      <Card className="overflow-hidden border-zinc-200 dark:border-zinc-800 shadow-sm">
+      <div className="bg-white dark:bg-zinc-900 rounded-2xl border-2 border-zinc-200 dark:border-zinc-800 shadow-lg overflow-hidden">
         <div className="overflow-x-auto">
           <table className="w-full text-sm text-left">
-            <thead className="bg-zinc-50 dark:bg-zinc-900/50 border-b border-zinc-200 dark:border-zinc-800">
-              <tr>
-                <th className="px-6 py-4 font-semibold text-zinc-900 dark:text-zinc-100">
-                  {t("projectName")}
-                </th>
-                <th className="px-6 py-4 font-semibold text-zinc-900 dark:text-zinc-100 hidden md:table-cell">
+            <thead className="bg-linear-to-r from-indigo-600 to-purple-600 dark:from-indigo-500 dark:to-purple-500 ">
+              <tr style={{ color: "white" }}>
+                <th className="px-6 py-4 font-semibold ">{t("projectName")}</th>
+                <th className="px-6 py-4 font-semibold hidden md:table-cell">
                   {t("company")}
                 </th>
-                <th className="px-6 py-4 font-semibold text-zinc-900 dark:text-zinc-100 hidden lg:table-cell">
+                <th className="px-6 py-4 font-semibold hidden lg:table-cell">
                   {t("createdAt")}
                 </th>
-                <th className="px-6 py-4 font-semibold text-right text-zinc-900 dark:text-zinc-100">
+                <th className="px-6 py-4 font-semibold text-right">
                   {t("actions")}
                 </th>
               </tr>
@@ -108,7 +107,7 @@ export const ProjectList = () => {
                 projects.map((project) => (
                   <tr
                     key={project._id}
-                    className="group hover:bg-zinc-50 dark:hover:bg-zinc-900/40 transition-colors"
+                    className="group hover:bg-zinc-50 dark:hover:bg-zinc-800 transition-colors"
                   >
                     <td className="px-6 py-4">
                       <div className="flex items-center gap-3">
@@ -132,20 +131,81 @@ export const ProjectList = () => {
                       {new Date(project.createdAt).toLocaleDateString()}
                     </td>
                     <td className="px-6 py-4 text-right">
-                      <Button
-                        variant="ghost"
-                        size="sm"
-                        className="gap-2 text-indigo-600 dark:text-indigo-400 hover:text-indigo-700 dark:hover:text-indigo-300 hover:bg-indigo-50 dark:hover:bg-indigo-900/20"
-                        onClick={() =>
-                          setSelectedProject({
-                            id: project._id,
-                            name: project.name,
-                          })
-                        }
-                      >
-                        <Clock className="h-4 w-4" />
-                        <span className="hidden sm:inline">{t("logTime")}</span>
-                      </Button>
+                      <div className="flex items-center justify-end gap-2">
+                        <Button
+                          variant="ghost"
+                          size="sm"
+                          className="gap-2 text-indigo-600 dark:text-indigo-400 hover:text-indigo-700 dark:hover:text-indigo-300 hover:bg-indigo-50 dark:hover:bg-indigo-900/20"
+                          onClick={() =>
+                            setSelectedProject({
+                              id: project._id,
+                              name: project.name,
+                            })
+                          }
+                        >
+                          <Clock className="h-4 w-4" />
+                        </Button>
+                        <Button
+                          size="sm"
+                          variant="ghost"
+                          onClick={() => {
+                            setSelectedProject({
+                              id: project._id,
+                              name: project.name,
+                              company: project.company,
+                            });
+                            setIsCreateOpen(true);
+                          }}
+                        >
+                          <Edit className="h-4 w-4" />
+                        </Button>
+                        <AlertDialog.Root>
+                          <AlertDialog.Trigger asChild>
+                            <Button
+                              size="sm"
+                              variant="ghost"
+                              className="text-red-600 hover:text-red-700 dark:text-red-400 dark:hover:text-red-300"
+                            >
+                              <X className="h-4 w-4" />
+                            </Button>
+                          </AlertDialog.Trigger>
+                          <AlertDialog.Portal>
+                            <AlertDialog.Overlay className="fixed inset-0 bg-black/50 z-50" />
+                            <AlertDialog.Content
+                              className="fixed z-50 top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2
+                                bg-white dark:bg-zinc-900
+                                p-6 rounded-xl shadow-xl
+                                w-[90vw] max-w-md
+                                border border-zinc-200 dark:border-zinc-800"
+                            >
+                              <AlertDialog.Title className="text-lg font-semibold">
+                                {t("deleteTitle")}
+                              </AlertDialog.Title>
+
+                              <AlertDialog.Description className="text-sm text-muted-foreground mt-2">
+                                {t("deleteConfirm")}
+                              </AlertDialog.Description>
+                              <div className="flex justify-end gap-2 mt-6">
+                                <AlertDialog.Cancel asChild>
+                                  <Button variant="outline">
+                                    {t("cancel")}
+                                  </Button>
+                                </AlertDialog.Cancel>
+                                <AlertDialog.Action asChild>
+                                  <Button
+                                    variant="destructive"
+                                    onClick={() =>
+                                      deleteProject({ id: project._id })
+                                    }
+                                  >
+                                    {t("delete")}
+                                  </Button>
+                                </AlertDialog.Action>
+                              </div>
+                            </AlertDialog.Content>
+                          </AlertDialog.Portal>
+                        </AlertDialog.Root>
+                      </div>
                     </td>
                   </tr>
                 ))
@@ -154,8 +214,8 @@ export const ProjectList = () => {
           </table>
         </div>
 
-        <div className="px-6 py-4 border-t border-zinc-200 dark:border-zinc-800 flex items-center justify-between bg-white dark:bg-zinc-950/50">
-          <p className="text-xs text-muted-foreground">{t("title")}</p>
+        <div className="px-6 py-4 border-t flex items-center justify-between">
+          <p className="text-xs ">{t("title")}</p>
           <div className="flex items-center gap-2">
             <Button
               variant="outline"
@@ -179,21 +239,26 @@ export const ProjectList = () => {
             </Button>
           </div>
         </div>
-      </Card>
+      </div>
 
-      {selectedProject && (
+      <Activity mode={selectedProject && !isCreateOpen ? "visible" : "hidden"}>
         <LogTimeSheet
-          projectId={selectedProject.id}
-          projectName={selectedProject.name}
+          projectId={selectedProject?.id}
+          projectName={selectedProject?.name}
           isOpen={!!selectedProject}
           onClose={() => setSelectedProject(null)}
         />
-      )}
-
-      <CreateProjectSheet
-        isOpen={isCreateOpen}
-        onClose={() => setIsCreateOpen(false)}
-      />
+      </Activity>
+      <Activity mode={isCreateOpen ? "visible" : "hidden"}>
+        <CreateProjectSheet
+          isOpen={isCreateOpen}
+          project={selectedProject}
+          onClose={() => {
+            setIsCreateOpen(false);
+            setSelectedProject(null);
+          }}
+        />
+      </Activity>
     </div>
   );
 };

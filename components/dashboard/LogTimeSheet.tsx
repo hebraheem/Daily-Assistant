@@ -18,8 +18,8 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 
 interface LogTimeSheetProps {
-  projectId: Id<"projects">;
-  projectName: string;
+  projectId?: Id<"projects">;
+  projectName?: string;
   isOpen: boolean;
   onClose: () => void;
 }
@@ -42,17 +42,19 @@ export const LogTimeSheet = ({
     try {
       const durationNum = parseInt(duration);
       const now = Date.now();
-      await createWorkLog({
-        projectId,
-        description,
-        durationInMinutes: durationNum,
-        startTime: now - durationNum * 60 * 1000,
-        endTime: now,
-        status: "completed",
-      });
-      setDescription("");
-      setDuration("");
-      onClose();
+      if (projectId) {
+        await createWorkLog({
+          projectId,
+          description,
+          durationInMinutes: durationNum,
+          startTime: now - durationNum * 60 * 1000,
+          endTime: now,
+          status: "completed",
+        });
+        setDescription("");
+        setDuration("");
+        onClose();
+      }
     } catch (error) {
       console.error("Failed to log time:", error);
     } finally {
